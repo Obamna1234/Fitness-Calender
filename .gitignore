@@ -15,3 +15,4 @@ coverage/
 *.keystore
 google-services.json
 GoogleService-Info.plist
+*.b64
