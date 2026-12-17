@@ -28,7 +28,7 @@ Last updated: 2026-12-17
 - No Android/iOS devices available to the agents in this environment: device compatibility is **untested** and must be reported as such.
 
 ## Test status
-185 automated tests pass (`npm test`), Node 22 only. Covers the roster engine only. Nothing else in the spec has been built or tested.
+198 automated tests pass (`npm test`), Node 22 only. Covers the roster engine only (unit, integration, journey, performance, static privacy guard). See `docs/TEST_STRATEGY.md` for the gap analysis against spec section 34. Nothing else in the spec has been built or tested.
 
 ## Vulnerabilities
 None identified yet; no security audit has been performed.

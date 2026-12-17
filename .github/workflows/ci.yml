@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Dependency audit (fails on any known vulnerability)
+        run: npm audit
+      - name: Unit + integration + journey + privacy guard
+        run: npm run test:fast
+      - name: Performance budgets
+        run: npm run test:perf
+      - name: Adversarial QA suite (slow)
+        run: npm run test:qa
+  # Added when the app exists (see docs/TEST_STRATEGY.md): Android/iOS build, manifest permission check
+  # (no INTERNET), migration tests, E2E on emulators/simulators.
