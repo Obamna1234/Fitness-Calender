@@ -1,0 +1,1826 @@
+PROJECT: OFFLINE-FIRST FITNESS & LIFESTYLE
+PLANNER
+MASTER PRODUCT SPECIFICATION
+
+1. OVERALL OBJECTIVE
+
+Create a modern, sleek, refined and premium-quality fitness and lifestyle planning application.
+
+
+The application should combine an intelligent workout planner, comprehensive fitness tracker, recurring
+work roster calendar, personal schedule organiser and workout history system into one seamless
+application.
+
+
+The goal is to make organising workouts and maintaining a consistent fitness routine as easy and
+effortless as possible, particularly for people with unconventional working schedules, rotating rosters,
+FIFO/DIDO arrangements, night shifts and changing availability.
+
+
+The app should intelligently identify suitable opportunities for exercise based on the user's lifestyle and
+schedule, helping them maintain consistency without making fitness planning another time-consuming
+responsibility.
+
+
+The application must be:
+
+
+     • Private, secure and offline-first.
+     • Completely free of advertisements.
+     • Free of tracking, analytics and unnecessary background monitoring.
+     • Lightweight, efficient and responsive.
+     • Easy to set up and use.
+     • Highly customisable.
+     • Visually polished and rewarding to interact with.
+     • Designed for long-term use.
+
+Do not create a basic workout tracker or generic calendar. The objective is to create a comprehensive,
+intelligent fitness and lifestyle management application.
+
+
+
+
+2. SUPPORTED PLATFORMS
+The initial target platforms should include:
+
+
+     • Android smartphones.
+     • Apple iPhones.
+     • Android tablets.
+     • Apple iPads.
+
+Consider additional widely used mobile operating systems where technically practical.
+
+
+
+
+                                                     1
+The architecture should also allow potential future expansion to:
+
+
+      • Windows.
+      • macOS.
+      • Other compatible desktop environments.
+
+Use a cross-platform architecture where appropriate, but do not sacrifice the quality of the individual
+platform experiences.
+
+
+The application should feel native and properly designed for each platform rather than simply
+stretching the same phone interface across different screen sizes.
+
+
+Support different manufacturers and devices, including Samsung, Google Pixel, Motorola, Xiaomi,
+OPPO, OnePlus and other commonly used Android devices.
+
+
+
+
+3. PRIVACY, SECURITY AND OFFLINE
+FUNCTIONALITY
+Privacy must be a fundamental design requirement, not an optional feature.
+
+
+The application should operate independently without requiring an internet connection.
+
+
+Mandatory privacy requirements
+
+      • No advertisements.
+      • No advertising SDKs.
+      • No tracking.
+      • No analytics or telemetry.
+      • No unnecessary background processes.
+      • No mandatory account registration.
+      • No unnecessary internet permissions.
+      • No collection or transmission of personal information.
+      • No automatic uploading of workout information, schedules or personal data.
+      • No third-party data sharing.
+      • No forced subscriptions or monetisation.
+
+All essential application functionality must work offline.
+
+
+This includes:
+
+
+      • Creating and editing work schedules.
+      • Setting recurring rosters.
+      • Creating workouts.
+      • Scheduling workouts.
+      • Recording exercises.
+      • Tracking weights, sets and repetitions.
+      • Viewing workout history.
+      • Viewing statistics.
+
+
+
+
+                                                      2
+     • Managing personal preferences.
+     • Using timers.
+     • Accessing the exercise library.
+
+Data storage
+
+Store personal information locally on the device using a reliable database.
+
+
+The application should not depend on cloud servers for normal operation.
+
+
+Optional backup or synchronisation functionality may be considered, but it must:
+
+
+     • Be disabled by default.
+     • Require explicit user permission.
+     • Clearly explain what information is transferred.
+     • Use strong encryption.
+     • Allow users to retain complete control over their data.
+
+Provide manual data export, backup and restoration functionality.
+
+
+Users should be able to transfer their information to a replacement phone without requiring an account
+or subscription.
+
+
+Security
+
+Implement appropriate protections for:
+
+
+     • Local database storage.
+     • Sensitive personal information.
+     • Backup files.
+     • Data imports and exports.
+     • Encryption keys.
+     • Application permissions.
+     • Database migrations.
+     • Recovery from interrupted writes.
+
+Do not store passwords, encryption keys or sensitive credentials in source code or diagnostic logs.
+
+
+Verify actual application network behaviour rather than simply assuming that the application is private
+because it has been designed to work offline.
+
+
+
+
+4. OVERALL DESIGN AND USER EXPERIENCE
+Create a premium, modern interface with a clean and refined appearance.
+
+
+The application should feel polished, responsive and enjoyable to use.
+
+
+
+
+                                                    3
+Design principles
+
+     • Minimalist but functional.
+     • Modern typography.
+     • Consistent spacing.
+     • Clean layouts.
+     • Smooth navigation.
+     • Subtle animations.
+     • Modern icons.
+     • Clear visual hierarchy.
+     • Attractive charts and progress indicators.
+     • Consistent colours and design language.
+     • Avoid unnecessary clutter.
+     • Avoid overwhelming users with too many options.
+
+The application should make completing workouts and maintaining consistency feel rewarding.
+
+
+However, avoid excessive gamification, unnecessary notifications or distracting animations.
+
+
+Themes
+
+Include:
+
+
+     • Light mode.
+     • Dark mode.
+     • Follow system appearance.
+
+Allow users to customise appropriate interface preferences.
+
+
+Navigation
+
+Create a simple and intuitive navigation structure.
+
+
+Potential primary sections:
+
+
+    1. Home / Dashboard.
+    2. Calendar.
+    3. Workouts.
+    4. Exercise Library.
+    5. History / Progress.
+    6. Settings.
+
+The final navigation structure should be determined through proper UI/UX design.
+
+
+Avoid making frequently used functions difficult to access.
+
+
+
+
+5. HOME DASHBOARD
+Create a useful dashboard that gives the user an immediate overview of their day.
+
+
+
+
+                                                      4
+Display relevant information such as:
+
+
+     • Today's date.
+     • Current work status.
+     • Upcoming work shift.
+     • Today's scheduled workout.
+     • Upcoming workouts.
+     • Whether today is a rest or recovery day.
+     • Weekly workout progress.
+     • Recent workout activity.
+     • Available free time.
+     • Relevant reminders.
+
+The dashboard should adapt to the user's schedule.
+
+
+For example:
+
+
+Working day: Show the user's shift, available time and any suitable workout opportunity.
+
+
+Day off: Highlight available workout opportunities and upcoming activities.
+
+
+Rest day: Display recovery information without making the user feel that they have failed to achieve
+something.
+
+
+Missed workout: Offer an opportunity to reschedule without creating unnecessary pressure.
+
+
+Keep the dashboard compact and easy to understand.
+
+
+
+
+6. WORK AND LIFESTYLE CALENDAR
+The calendar is one of the application's most important components.
+
+
+It must support ordinary working weeks, rotating rosters, FIFO/DIDO arrangements, night shifts and
+completely customised schedules.
+
+
+Standard working arrangements
+
+Provide convenient presets, including:
+
+
+     • Standard Monday–Friday, 5-day working week.
+     • 4-day working week.
+     • 3-day working week.
+     • Part-time arrangements.
+     • Flexible working arrangements.
+     • Custom working schedules.
+
+
+
+
+                                                   5
+FIFO / DIDO and rotating rosters
+
+Include presets for common rosters, such as:
+
+
+     • 8 days on / 6 days off.
+     • 7 days on / 7 days off.
+     • 2 weeks on / 1 week off.
+     • 2 weeks on / 2 weeks off.
+     • 3 weeks on / 1 week off.
+     • 4 weeks on / 2 weeks off.
+     • Fully custom rotations.
+
+These are examples, not fixed limitations.
+
+
+Users must be able to create any roster pattern they require.
+
+
+Custom roster configuration
+
+Allow users to configure:
+
+
+     • Number of consecutive working days.
+     • Number of consecutive days off.
+     • Roster start date.
+     • Working hours.
+     • Start and finish times.
+     • Day shifts.
+     • Night shifts.
+     • Different shift lengths.
+     • Different hours on individual days.
+     • Multiple jobs.
+     • Split shifts.
+     • Shifts crossing midnight.
+
+Automatically calculate future working days and days off based on the roster's starting date.
+
+
+Recurring schedules
+
+Support permanent recurring schedules similar to the recurring event functionality found in modern
+calendar applications.
+
+
+For example, users should be able to create a roster and have it automatically repeat indefinitely.
+
+
+Provide editing options:
+
+
+     • This occurrence only.
+     • This occurrence and following occurrences.
+     • Entire recurring schedule.
+
+The application must preserve the original recurring schedule when individual dates are changed.
+
+
+
+
+                                                    6
+Temporary schedule changes
+
+Users must be able to add temporary exceptions without permanently changing their underlying roster.
+
+
+Examples:
+
+
+     • Annual leave.
+     • Unexpected additional shifts.
+     • Shift swaps.
+     • Sick days.
+     • Appointments.
+     • Holidays.
+     • Travel days.
+     • Unavailable days.
+     • Changed working hours.
+
+Temporary exceptions must remain separate from the permanent roster.
+
+
+Calendar views
+
+Include:
+
+
+     • Daily view.
+     • Weekly view.
+     • Monthly view.
+     • Dedicated roster view.
+     • Workout calendar view.
+
+Allow users to:
+
+
+     • Add events.
+     • Edit events.
+     • Delete events.
+     • Move events.
+     • Resize event durations.
+     • Drag and drop where supported.
+     • Set recurring events.
+     • Assign categories and colours.
+     • View upcoming commitments.
+
+The calendar should clearly distinguish work, workouts, appointments, rest days and other activities.
+
+
+Calendar intelligence
+
+The calendar must understand:
+
+
+     • Overnight shifts.
+     • Multiple consecutive shifts.
+     • Rotating rosters.
+     • Daylight saving changes.
+     • Time zones.
+     • Travel between locations.
+
+
+
+                                                   7
+      • Temporary roster changes.
+      • Conflicting commitments.
+
+Do not treat an overnight shift as two unrelated shifts.
+
+
+
+
+7. INTELLIGENT WORKOUT SCHEDULING
+This is one of the application's defining features.
+
+
+The application should intelligently identify opportunities for exercise based on the user's actual
+lifestyle.
+
+
+Rather than forcing users to follow a rigid Monday-to-Friday workout schedule, the application should
+adapt to their availability.
+
+
+Information used for scheduling
+
+Allow the user to configure:
+
+
+      • Work roster.
+      • Working hours.
+      • Days off.
+      • Workout preferences.
+      • Preferred workout days.
+      • Preferred workout times.
+      • Workout frequency.
+      • Workout duration.
+      • Fitness goals.
+      • Experience level.
+      • Available equipment.
+      • Workout location.
+      • Rest preferences.
+      • Sleep schedule, if desired.
+      • Commute and travel time.
+
+Intelligent scheduling examples
+
+The application should recognise situations such as:
+
+
+Long working shift:
+
+
+Suggest a shorter workout or recovery rather than automatically scheduling a demanding session.
+
+
+First day off after several consecutive shifts:
+
+
+Consider whether the user may benefit from rest or a lighter session.
+
+
+Multiple consecutive days off:
+
+
+
+
+                                                      8
+Identify suitable opportunities for longer workouts.
+
+
+Unexpected additional shift:
+
+
+Recognise that the existing workout may no longer be practical and offer alternatives.
+
+
+Missed workout:
+
+
+Offer to reschedule the workout based on the next suitable opportunity.
+
+
+Limited available time:
+
+
+Suggest a shorter alternative rather than abandoning the workout entirely.
+
+
+Fatigue or soreness:
+
+
+Offer lower-intensity alternatives or recovery sessions.
+
+
+User control
+
+The application must never make unwanted changes to manually created events.
+
+
+It should:
+
+
+      • Recommend suitable changes.
+      • Explain why a change is suggested.
+      • Ask before moving existing workouts.
+      • Preserve manually scheduled commitments.
+      • Never silently delete workouts.
+      • Never overwrite historical information.
+
+When a work roster changes, offer to reorganise future suggested workouts while preserving
+completed sessions and historical records.
+
+
+
+
+8. WORKOUT TYPES AND CATEGORIES
+Provide a comprehensive selection of workout categories.
+
+
+Strength training
+
+      • Weightlifting.
+      • Bodybuilding.
+      • Powerlifting.
+      • Resistance training.
+      • Dumbbell training.
+      • Barbell training.
+      • Machine exercises.
+      • Bodyweight strength.
+
+
+
+
+                                                       9
+     • Functional strength.
+
+Cardio and endurance
+
+     • Running.
+     • Walking.
+     • Cycling.
+     • Treadmill.
+     • Rowing.
+     • Swimming.
+     • Stair climbing.
+     • HIIT.
+     • LISS.
+     • Endurance training.
+
+Home and bodyweight training
+
+     • Calisthenics.
+     • Push-ups.
+     • Pull-ups.
+     • Squats.
+     • Lunges.
+     • Planks.
+     • Core training.
+     • Full-body workouts.
+     • No-equipment routines.
+
+Mobility and recovery
+
+     • Stretching.
+     • Yoga.
+     • Pilates.
+     • Mobility exercises.
+     • Recovery sessions.
+     • Light movement.
+
+Sports and conditioning
+
+     • Circuits.
+     • Cross-training.
+     • Athletic conditioning.
+     • Agility.
+     • Balance.
+     • Explosive power.
+     • Sport-specific training.
+
+Allow users to create their own categories and custom exercises.
+
+
+
+
+                                                  10
+9. FITNESS EXPERIENCE LEVELS
+Allow users to select their experience level.
+
+
+Include:
+
+
+      • Beginner.
+      • Intermediate.
+      • Advanced.
+
+The application should adjust workout recommendations according to the selected level.
+
+
+This should influence:
+
+
+      • Exercise selection.
+      • Exercise complexity.
+      • Training volume.
+      • Sets and repetitions.
+      • Workout intensity.
+      • Progression recommendations.
+      • Rest periods.
+      • Recovery recommendations.
+      • Exercise instructions.
+
+Users must be able to change their experience level whenever they want.
+
+
+Allow different experience levels for different training categories where practical.
+
+
+Do not automatically assume someone's fitness ability based on their age, occupation or time spent
+exercising.
+
+
+
+
+10. FITNESS GOALS
+Allow users to select one or multiple fitness goals.
+
+
+Examples:
+
+
+      • Build muscle.
+      • Increase strength.
+      • Lose body fat.
+      • Improve cardiovascular fitness.
+      • Improve endurance.
+      • Improve flexibility.
+      • Improve mobility.
+      • Improve general health.
+      • Improve athletic performance.
+      • Maintain current fitness.
+      • Improve workout consistency.
+
+
+
+
+                                                       11
+Workout recommendations should adapt to the selected goals.
+
+
+Allow users to change their goals without losing historical workout data.
+
+
+
+
+11. PERSONAL READINESS AND RECOVERY
+CHECK-INS
+Include an optional, quick readiness check-in.
+
+
+The purpose is to help the application suggest an appropriate workout based on how the user feels.
+
+
+Possible selections:
+
+
+     • Excellent.
+     • Good.
+     • Normal.
+     • Tired.
+     • Exhausted.
+     • Stressed.
+     • Sore.
+     • Not feeling 100%.
+
+Optional additional indicators:
+
+
+     • Energy.
+     • Motivation.
+     • Muscle soreness.
+     • Fatigue.
+     • Sleep quality.
+     • Stress.
+
+Keep this process extremely quick.
+
+
+The application may use these responses to recommend:
+
+
+     • Normal training.
+     • Reduced intensity.
+     • Shorter workouts.
+     • Mobility sessions.
+     • Recovery sessions.
+     • Rest.
+
+Do not turn this into a complicated questionnaire.
+
+
+Do not present readiness recommendations as medical assessments or diagnoses.
+
+
+
+
+                                                     12
+12. WORKOUT ROUTINES AND PROGRAMS
+Include pre-built workout routines and allow users to create their own.
+
+
+Example training splits
+
+     • Push / Pull / Legs.
+     • Upper / Lower.
+     • Full Body.
+     • Bro Split.
+     • Strength Training.
+     • Hypertrophy.
+     • Beginner Full Body.
+     • Home Workouts.
+     • Cardio Programs.
+     • Custom Programs.
+
+Workout builder
+
+Users must be able to:
+
+
+     • Create workouts.
+     • Name workouts.
+     • Add exercises.
+     • Remove exercises.
+     • Reorder exercises.
+     • Duplicate workouts.
+     • Save workout templates.
+     • Assign workouts to calendar dates.
+     • Set recurring workout schedules.
+     • Edit existing routines.
+     • Create multiple training programs.
+
+Each workout should support:
+
+
+     • Exercise name.
+     • Sets.
+     • Repetitions.
+     • Weight.
+     • Rest duration.
+     • Exercise order.
+     • Notes.
+     • Estimated workout duration.
+
+Allow users to create routines that match their own goals and equipment.
+
+
+
+
+13. EXERCISE LIBRARY
+Create a searchable exercise library.
+
+
+
+
+                                                   13
+Each exercise should contain relevant information, including:
+
+
+     • Exercise name.
+     • Exercise category.
+     • Target muscle groups.
+     • Secondary muscle groups.
+     • Required equipment.
+     • Difficulty level.
+     • Instructions.
+     • Recommended sets and repetitions.
+     • Technique guidance.
+     • Common mistakes.
+     • Relevant safety considerations.
+
+Where practical, include visual demonstrations.
+
+
+These may include:
+
+
+     • Exercise illustrations.
+     • Images.
+     • Short looping demonstration videos.
+
+Demonstrations should be available offline where possible.
+
+
+However, avoid unnecessarily increasing the application installation size.
+
+
+Consider optional downloadable exercise demonstration packs, with downloaded content stored locally.
+
+
+Allow users to:
+
+
+     • Search exercises.
+     • Filter by muscle group.
+     • Filter by equipment.
+     • Filter by category.
+     • Filter by difficulty.
+     • Favourite exercises.
+     • Create custom exercises.
+     • Replace exercises with alternatives.
+
+Exercise substitutions should aim to preserve the intended muscle groups and training purpose.
+
+
+
+
+14. LIVE WORKOUT SESSION EXPERIENCE
+When starting a workout, provide a dedicated workout session interface.
+
+
+The user should be able to follow the workout without constantly navigating between screens.
+
+
+
+
+                                                    14
+Display:
+
+
+     • Workout name.
+     • Current exercise.
+     • Exercise instructions.
+     • Demonstration image or video, if available.
+     • Sets.
+     • Target repetitions.
+     • Weight.
+     • Completed sets.
+     • Rest timer.
+     • Overall workout timer.
+     • Exercise progress.
+     • Remaining exercises.
+
+Exercise tracking
+
+Allow users to record:
+
+
+     • Weight lifted.
+     • Repetitions completed.
+     • Sets completed.
+     • Exercise duration.
+     • Distance.
+     • Rest periods.
+     • Notes.
+
+Allow users to adjust planned repetitions and weights during the workout.
+
+
+Session controls
+
+Include:
+
+
+     • Start workout.
+     • Pause workout.
+     • Resume workout.
+     • Skip exercise.
+     • Replace exercise.
+     • Finish workout.
+     • End workout early.
+
+Automatically save progress as the workout proceeds.
+
+
+If the application closes, crashes or is interrupted, the user should be able to recover the active workout
+without losing completed sets.
+
+
+Preserve completed workout information even if the user finishes early.
+
+
+
+
+                                                     15
+15. TIMERS AND STOPWATCHES
+Include several useful timing tools.
+
+
+Rest timer
+
+Allow users to:
+
+
+     • Start.
+     • Pause.
+     • Resume.
+     • Reset.
+     • Select preset durations.
+     • Enter custom durations.
+
+Provide optional sound and vibration notifications.
+
+
+Allow automatic rest timer activation after completing a set.
+
+
+Workout timer
+
+Track total workout duration.
+
+
+Interval timer
+
+Allow custom work and rest intervals.
+
+
+For example:
+
+
+     • 30 seconds work.
+     • 15 seconds rest.
+     • Multiple rounds.
+
+Allow users to customise:
+
+
+     • Work duration.
+     • Rest duration.
+     • Number of rounds.
+     • Number of sets.
+     • Preparation countdown.
+
+Stopwatch
+
+Provide a simple stopwatch for exercises and activities where required.
+
+
+Timers must remain reliable when users navigate between screens or temporarily place the application
+in the background.
+
+
+Handle interruptions and application lifecycle changes correctly.
+
+
+
+
+                                                      16
+16. PROGRESSIVE OVERLOAD AND PERSONAL
+RECORDS
+Include optional progressive overload recommendations.
+
+
+The application should analyse completed workout history and identify opportunities for gradual
+progression.
+
+
+Examples:
+
+
+     • Increase repetitions.
+     • Increase weight.
+     • Add a set.
+     • Improve exercise consistency.
+
+Recommendations must be sensible and based on recorded performance.
+
+
+Never automatically increase workout difficulty without user approval.
+
+
+Personal records
+
+Track relevant personal records, including:
+
+
+     • Heaviest weight lifted.
+     • Highest repetitions.
+     • Most completed sets.
+     • Longest distance.
+     • Fastest time.
+     • Longest workout.
+     • Other exercise-specific records.
+
+Display progress clearly without overwhelming the user.
+
+
+
+
+17. CARDIO TRACKING
+Support cardio and endurance activity tracking.
+
+
+Allow users to record:
+
+
+     • Activity type.
+     • Duration.
+     • Distance.
+     • Pace.
+     • Speed.
+     • Incline.
+     • Notes.
+     • Estimated calories.
+
+
+
+
+                                                  17
+Calories must be clearly identified as estimates rather than exact measurements.
+
+
+Allow manual activity entry so cardio tracking works offline.
+
+
+Optional GPS-based activity tracking may be implemented if appropriate, but it must:
+
+
+      • Require explicit permission.
+      • Be disabled unless the user chooses to use it.
+      • Work without sending location data to external services.
+      • Clearly explain its battery and privacy implications.
+
+
+
+
+18. WORKOUT HISTORY AND STATISTICS
+Maintain a complete historical record of workouts.
+
+
+Users should be able to view:
+
+
+      • Completed workouts.
+      • Workout dates.
+      • Exercise history.
+      • Sets.
+      • Repetitions.
+      • Weights.
+      • Workout durations.
+      • Cardio activities.
+      • Personal records.
+      • Progress over time.
+
+Statistics
+
+Include useful visualisations such as:
+
+
+      • Weekly workout frequency.
+      • Monthly workout frequency.
+      • Total workout time.
+      • Training volume.
+      • Strength progression.
+      • Cardio distance.
+      • Personal records.
+      • Consistency trends.
+      • Muscle-group training distribution.
+
+Allow users to filter information by:
+
+
+      • Date range.
+      • Exercise.
+      • Workout category.
+      • Training program.
+      • Muscle group.
+
+
+
+
+                                                     18
+Historical information must never disappear simply because a workout routine is renamed, edited or
+deleted.
+
+
+Keep completed workout records separate from editable workout templates.
+
+
+
+
+19. OPTIONAL BODY MEASUREMENTS AND
+PROGRESS TRACKING
+Consider an optional personal progress section.
+
+
+Allow users to manually record measurements such as:
+
+
+     • Body weight.
+     • Height.
+     • Waist.
+     • Chest.
+     • Arms.
+     • Legs.
+     • Other custom measurements.
+
+Allow users to view changes over time.
+
+
+Optional progress photographs may also be supported.
+
+
+These must remain stored locally unless the user explicitly chooses to export or back them up.
+
+
+This functionality should be optional and must not be required to use the application.
+
+
+
+
+20. WORKOUT LOCATION AND EQUIPMENT
+Allow users to configure where they exercise.
+
+
+Examples:
+
+
+     • Commercial gym.
+     • Home gym.
+     • Home without equipment.
+     • Hotel gym.
+     • Outdoor.
+     • Other custom locations.
+
+Allow users to record available equipment.
+
+
+
+
+                                                   19
+Examples:
+
+
+     • Dumbbells.
+     • Barbells.
+     • Weight plates.
+     • Benches.
+     • Cable machines.
+     • Resistance bands.
+     • Pull-up bars.
+     • Cardio machines.
+     • Bodyweight only.
+
+Workout recommendations should adapt to available equipment.
+
+
+If the user cannot access their normal gym, offer suitable alternatives.
+
+
+For example, replace a machine-based exercise with an appropriate dumbbell or bodyweight alternative
+where possible.
+
+
+
+
+21. WORK-LIFE BALANCE DASHBOARD
+Include an optional overview of how the user's time is distributed.
+
+
+Display information such as:
+
+
+     • Total working hours.
+     • Total workout hours.
+     • Available free time.
+     • Recovery days.
+     • Scheduled appointments.
+     • Optional sleep duration.
+
+Provide weekly and monthly visualisations.
+
+
+The purpose is to help users understand their lifestyle and avoid overcommitting themselves.
+
+
+Do not make users feel guilty about taking rest days or having weeks with fewer workouts.
+
+
+
+
+22. SLEEP AND RECOVERY SCHEDULING
+Provide optional sleep scheduling.
+
+
+This is particularly important for people working rotating rosters and night shifts.
+
+
+
+
+                                                    20
+Allow users to configure:
+
+
+      • Preferred sleep duration.
+      • Normal sleep times.
+      • Daytime sleep.
+      • Night-shift sleep.
+      • Changing sleep schedules.
+      • Recovery preferences.
+
+The application should account for sleep and recovery when suggesting workouts.
+
+
+For example, a user finishing a night shift should not automatically receive a demanding workout
+recommendation during their normal sleeping period.
+
+
+Sleep scheduling should remain optional.
+
+
+Do not require access to health data or external services.
+
+
+
+
+23. CONFLICT DETECTION AND SMART
+RECOMMENDATIONS
+The application should recognise scheduling conflicts.
+
+
+Examples:
+
+
+      • A workout scheduled during a work shift.
+      • A workout scheduled during a sleep period.
+      • A workout overlapping an appointment.
+      • Insufficient time between commitments.
+      • A workout that no longer fits after a roster change.
+
+Notify the user and suggest alternatives.
+
+
+Do not silently move, delete or overwrite events.
+
+
+All automatic recommendations must remain under the user's control.
+
+
+
+
+24. NOTIFICATIONS AND REMINDERS
+Provide optional local notifications.
+
+
+Examples:
+
+
+      • Upcoming workouts.
+      • Workout reminders.
+
+
+
+
+                                                    21
+     • Upcoming shifts.
+     • Rest reminders.
+     • Optional progress milestones.
+
+Users must be able to customise or disable notifications.
+
+
+Do not rely on external notification servers.
+
+
+Notifications should be generated locally wherever possible.
+
+
+Avoid excessive reminders.
+
+
+
+
+25. ACHIEVEMENTS AND MOTIVATION
+Consider a subtle achievement system.
+
+
+Examples:
+
+
+     • Completed first workout.
+     • Completed 10 workouts.
+     • Reached a personal record.
+     • Maintained a training routine.
+     • Completed a training program.
+     • Achieved a personal consistency milestone.
+
+Keep the system encouraging rather than competitive or punishing.
+
+
+Rest days must not be treated as failures.
+
+
+Avoid streak systems that make users feel they have lost progress because of illness, work
+commitments or recovery.
+
+
+
+
+26. SETTINGS AND CUSTOMISATION
+Provide a comprehensive but easy-to-understand settings section.
+
+
+Include:
+
+
+General
+
+     • Theme.
+     • Language.
+     • Date format.
+     • Time format.
+     • First day of the week.
+     • Measurement units.
+     • Notifications.
+
+
+
+                                                    22
+     • Accessibility preferences.
+
+Fitness
+
+     • Fitness goals.
+     • Experience level.
+     • Preferred workout duration.
+     • Preferred workout frequency.
+     • Preferred workout days.
+     • Preferred workout times.
+     • Workout categories.
+     • Equipment.
+     • Workout location.
+     • Rest preferences.
+
+Work and calendar
+
+     • Roster configuration.
+     • Working hours.
+     • Recurring schedules.
+     • Calendar colours.
+     • Calendar visibility.
+     • Work and personal categories.
+
+Privacy and data
+
+     • Data export.
+     • Data import.
+     • Backup.
+     • Restore.
+     • Storage information.
+     • Privacy information.
+     • Data management.
+
+Users should be able to customise the application without being forced through lengthy setup
+processes.
+
+
+
+
+27. OPTIONAL HEALTH PLATFORM
+INTEGRATIONS
+Consider future optional integrations with:
+
+
+     • Apple Health.
+     • Android Health Connect.
+     • Compatible fitness and wearable platforms.
+
+These integrations must not be required for the application to function.
+
+
+
+
+                                                    23
+They must:
+
+
+     • Require explicit permission.
+     • Clearly explain what information is accessed.
+     • Only access the information necessary for the selected feature.
+     • Avoid unnecessary background collection.
+     • Continue allowing manual entry.
+     • Never transmit information to external services without explicit authorisation.
+
+Keep this functionality modular so it can be added later without compromising the core offline
+application.
+
+
+
+
+28. BACKUP, RESTORE AND DATA MIGRATION
+Reliable data management is essential.
+
+
+Users must be able to move their information to a new device.
+
+
+Include:
+
+
+     • Manual backup.
+     • Manual restore.
+     • Data export.
+     • Data import.
+     • Encrypted backup files.
+     • Backup validation.
+     • Database integrity checks.
+     • Duplicate detection.
+     • Recovery from interrupted operations.
+
+Backups should preserve:
+
+
+     • Work schedules.
+     • Recurring rosters.
+     • Temporary calendar exceptions.
+     • Workout routines.
+     • Exercise information.
+     • Completed workouts.
+     • Workout history.
+     • Personal records.
+     • User preferences.
+     • Relevant application settings.
+
+Provide clear feedback when backups succeed or fail.
+
+
+Never silently overwrite existing user information.
+
+
+Allow users to understand how much storage the application and its optional media use.
+
+
+
+
+                                                      24
+29. TROUBLESHOOTING AND DIAGNOSTICS
+Include a troubleshooting section under Settings.
+
+
+Provide a button labelled:
+
+
+Copy Debug Information
+
+
+This should copy a sanitised diagnostic report to the clipboard.
+
+
+The report may include:
+
+
+     • Application version.
+     • Operating system version.
+     • Device model where appropriate.
+     • Relevant error messages.
+     • Database errors.
+     • Calendar errors.
+     • Crash information.
+     • Relevant application logs.
+
+Do not include:
+
+
+     • Personal schedules.
+     • Workout history.
+     • Personal measurements.
+     • Private notes.
+     • Passwords.
+     • Encryption keys.
+     • Other sensitive information.
+
+Clearly explain what is included before users share diagnostic information.
+
+
+Diagnostics must not silently transmit information anywhere.
+
+
+
+
+30. ACCESSIBILITY AND INTERNATIONALISATION
+Design the application to be accessible to as many users as practical.
+
+
+Include:
+
+
+     • Adjustable text sizes.
+     • Screen reader support.
+     • Appropriate contrast.
+     • Accessible touch targets.
+     • Clear icons and labels.
+     • Non-colour-only indicators.
+     • Straightforward navigation.
+
+
+
+
+                                                    25
+Support multiple languages where practical.
+
+
+Date, time and measurement formats should adapt to the user's preferences and regional settings.
+
+
+
+
+31. PERFORMANCE AND APPLICATION SIZE
+The application should remain lightweight and responsive.
+
+
+Prioritise:
+
+
+      • Fast startup.
+      • Smooth navigation.
+      • Efficient database queries.
+      • Low memory consumption.
+      • Efficient battery usage.
+      • Minimal background activity.
+      • Responsive calendar rendering.
+      • Efficient handling of large workout histories.
+
+Avoid unnecessary dependencies and oversized assets.
+
+
+Do not bundle a massive exercise video library into the initial installation.
+
+
+Use optimised assets and optional locally downloadable demonstration content where appropriate.
+
+
+The application should remain usable with thousands of calendar events and extensive workout history.
+
+
+
+
+32. TECHNICAL ARCHITECTURE AND
+DEVELOPMENT REQUIREMENTS
+Before selecting the technology stack, research and compare suitable cross-platform development
+approaches.
+
+
+Consider:
+
+
+      • Flutter.
+      • Kotlin Multiplatform.
+      • React Native.
+      • Native platform-specific development.
+      • Other suitable technologies.
+
+Select the architecture that best supports:
+
+
+      • Offline operation.
+      • Long-term maintenance.
+      • Security.
+
+
+
+                                                     26
+      • Performance.
+      • Android compatibility.
+      • iOS compatibility.
+      • Tablet support.
+      • Future desktop expansion.
+
+Use modular architecture.
+
+
+Separate major application components, including:
+
+
+      • User interface.
+      • Calendar.
+      • Roster engine.
+      • Workout scheduling engine.
+      • Workout tracking.
+      • Exercise library.
+      • Workout history.
+      • Statistics.
+      • Database.
+      • Notifications.
+      • Settings.
+      • Diagnostics.
+      • Backup and restoration.
+
+Keep the architecture organised and documented.
+
+
+Avoid unnecessary complexity.
+
+
+Do not introduce dependencies without understanding their purpose, privacy implications, licensing
+and maintenance requirements.
+
+
+
+
+33. RELIABILITY AND DATA INTEGRITY
+The application must be reliable enough for long-term daily use.
+
+
+Pay particular attention to:
+
+
+      • Database integrity.
+      • Automatic saving.
+      • Interrupted writes.
+      • Application crashes.
+      • Device restarts.
+      • Background operation.
+      • Timer reliability.
+      • Calendar calculations.
+      • Recurring schedules.
+      • Date and time changes.
+      • Backup restoration.
+      • Data migration.
+
+
+
+
+                                                  27
+Never allow an application update to unnecessarily destroy existing user information.
+
+
+Database migrations must be tested before release.
+
+
+Preserve historical workout records even when routines, exercises or calendar events are modified.
+
+
+
+
+34. TESTING AND QUALITY REQUIREMENTS
+The application must be thoroughly tested before being considered complete.
+
+
+Testing should include:
+
+
+Functional testing
+
+Verify that every major feature works correctly.
+
+
+Calendar testing
+
+Test:
+
+
+        • Standard work weeks.
+        • Rotating rosters.
+        • FIFO/DIDO schedules.
+        • Overnight shifts.
+        • Multiple jobs.
+        • Recurring schedules.
+        • Temporary exceptions.
+        • Shift changes.
+        • Daylight saving transitions.
+        • Time zone changes.
+        • Travel days.
+
+Workout testing
+
+Test:
+
+
+        • Creating routines.
+        • Editing routines.
+        • Completing workouts.
+        • Logging sets and repetitions.
+        • Recording weights.
+        • Exercise substitutions.
+        • Timers.
+        • Workout history.
+        • Personal records.
+        • Progressive overload recommendations.
+
+
+
+
+                                                   28
+Data testing
+
+Test:
+
+
+        • Backup.
+        • Restore.
+        • Export.
+        • Import.
+        • Duplicate detection.
+        • Interrupted writes.
+        • Database recovery.
+        • Large histories.
+
+Interface testing
+
+Test:
+
+
+        • Different screen sizes.
+        • Portrait and landscape.
+        • Tablets.
+        • Foldable devices.
+        • Different Android manufacturers.
+        • iPhones and iPads.
+        • Light and dark themes.
+        • Accessibility settings.
+
+Reliability testing
+
+Test what happens when:
+
+
+        • The application is closed during a workout.
+        • The phone restarts.
+        • The application loses focus.
+        • The device runs low on storage.
+        • Permissions are denied.
+        • A timer is running in the background.
+        • A user rapidly changes settings.
+        • A recurring roster is edited halfway through its cycle.
+
+Do not claim a feature has been tested unless it has actually been tested.
+
+
+Document known limitations and unresolved issues.
+
+
+
+
+35. FUTURE EXPANSION
+Design the application so that additional functionality can be introduced without requiring a complete
+rebuild.
+
+
+
+
+                                                       29
+Potential future additions include:
+
+
+     • Advanced fitness analytics.
+     • More detailed recovery insights.
+     • Additional workout programs.
+     • Wearable integrations.
+     • Apple Health and Health Connect integrations.
+     • Optional encrypted device-to-device synchronisation.
+     • Additional desktop platforms.
+     • Expanded exercise demonstration libraries.
+     • More advanced workout recommendations.
+
+These are future expansion opportunities and should not delay the delivery of the essential application.
+
+
+
+
+36. FINAL PRODUCT EXPECTATION
+The finished application should combine the convenience of a modern calendar, the flexibility of a
+dedicated roster planner and the functionality of a comprehensive fitness tracker.
+
+
+Its defining advantage should be its ability to understand the user's working lifestyle and intelligently
+organise fitness around it.
+
+
+A user should be able to:
+
+
+    1. Install the application.
+    2. Set up their working roster.
+    3. Configure their fitness goals and experience level.
+    4. Select available equipment and workout preferences.
+    5. Receive suitable workout recommendations.
+    6. Create or customise workout routines.
+    7. Follow workouts and record their performance.
+    8. Review their progress over time.
+    9. Change their roster without losing their workout history.
+   10. Back up and transfer their information whenever necessary.
+
+The experience should be simple enough for beginners while offering enough functionality for
+experienced gym users.
+
+
+The application must remain private, reliable, lightweight and fully functional offline.
+
+
+The ultimate objective is to create a polished, intelligent, long-term fitness and lifestyle
+companion that adapts to the user's life rather than forcing the user to adapt their life around
+the application.
+
+
+
+
+                                                    30
+

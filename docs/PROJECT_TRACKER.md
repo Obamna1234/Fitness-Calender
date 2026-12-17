@@ -1,0 +1,42 @@
+# Project tracker (maintained by Project Manager)
+
+Last updated: 2026-12-17
+
+## Milestones
+| ID | Milestone | Status |
+|---|---|---|
+| M0 | Foundation: spec, ADR, architecture, standards, agent roles, tracker | Done (this PR) |
+| M1 | Roster engine (rules, exceptions, overnight, DST, multi-job, conflicts) | Done, independently reviewed (this PR) |
+| M2 | Spike on real devices: encrypted SQLite, timers, notifications; DB schema + migrations | Not started |
+| M3 | App shell, design system, dashboard, calendar views | Not started |
+| M4 | Exercise library, workout builder, live session, timers | Not started |
+| M5 | Intelligent workout scheduling, readiness, progression, stats | Not started |
+| M6 | Backup/restore, diagnostics, accessibility, i18n | Not started |
+| M7 | Security audit + penetration test, device matrix, performance, release prep | Not started |
+
+## Task board
+| Task | Agent | Status | Depends on | Notes |
+|---|---|---|---|---|
+| Spec, ADR, architecture, standards | 01 PM | Done | - | |
+| Roster engine + tests | 04 Calendar | Done | - | 51 tests |
+| Independent review of roster engine | 09 QA | Done | roster engine | 134 adversarial tests; 4 bugs found, fixed and re-verified (range edges, gap zero-length shift, validation holes x2) |
+| Device spike (encrypted SQLite, timers) | 06 / 03 | Blocked | needs real devices or emulators | Cannot be done in the cloud workspace |
+
+## Open risks
+- Stack choice unvalidated on devices (ADR 0001 caveat).
+- Exact background timers and scheduled notifications vary by Android manufacturer (battery optimisation).
+- No Android/iOS devices available to the agents in this environment: device compatibility is **untested** and must be reported as such.
+
+## Test status
+185 automated tests pass (`npm test`), Node 22 only. Covers the roster engine only. Nothing else in the spec has been built or tested.
+
+## Vulnerabilities
+None identified yet; no security audit has been performed.
+
+## Known limitations (roster engine)
+- Time zone behaviour verified on Node 22 `Intl` only; Hermes (React Native) `Intl` support for `timeZone` must be checked in the M2 device spike.
+- Ambiguous fall-back times use the first occurrence; shifts ending in the repeated hour are 1h shorter than continuous.
+- A shift starting inside a spring-forward gap is moved forward and keeps its nominal length; flagged with `dstAdjusted`.
+- `splitRuleFrom` with a new cycle of a different length but no `anchorDate` keeps the old anchor; callers should normally pass `anchorDate = from`.
+- Rules or exceptions for unknown jobs are ignored by the engine; `validateConfig` reports them, so callers must validate at the input boundary.
+- Verified against a brute-force oracle for 2024 only.
