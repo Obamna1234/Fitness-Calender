@@ -100,6 +100,7 @@ export function shiftsStartingOn(config: RosterConfig, date: CivilDate): ShiftIn
 
 /** Shifts starting in the inclusive date range, sorted by start time. */
 export function shiftsInRange(config: RosterConfig, from: CivilDate, to: CivilDate): ShiftInstance[] {
+  if (diffDays(to, from) > 366 * 25) throw new RosterError('Date range too large (max 25 years)');
   return datesInRange(from, to)
     .flatMap((d) => shiftsStartingOn(config, d))
     .sort((a, b) => a.startUtc - b.startUtc || a.jobId.localeCompare(b.jobId));
