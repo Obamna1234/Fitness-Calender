@@ -1,6 +1,6 @@
 import bpy, math
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.wm.obj_import(filepath='/home/claude/odf/antonia.polygon-1.2-meshonly/AntoniaA-lo-1.2.obj')
+bpy.ops.wm.obj_import(filepath='/home/claude/odf/antonia.polygon-1.2-meshonly/AntoniaA-1.2.obj')
 o=bpy.context.selected_objects[0]
 bpy.context.view_layer.objects.active=o
 o.scale=(1,1,1)
