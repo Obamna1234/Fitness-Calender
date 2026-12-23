@@ -3,12 +3,12 @@
 Mockups: the "Fitness Calender - design direction" canvas (7 boards: direction, Today dark and light, Calendar, Roster setup, Live workout, Progress). These are static concept mockups, not built screens.
 
 ## Principles
-1. **Calm by default.** Dark ink, one mint accent, lots of space. No flames, confetti or streaks. Rest days look like part of the plan.
+1. **Calm by default.** Black pages, grey cards, white actions, lots of space (Spotify-style). No flames, confetti or streaks. Rest days look like part of the plan.
 2. **Time is the hero.** Each screen starts from the user's day: shift, sleep, free window. Suggestions sit on the timeline so the reason is visible.
 3. **Suggest, never push.** Recommendations explain themselves and wait for a tap. Nothing moves or deletes without the user.
 
 ## Look
-- Dark (default) and warm light themes, plus follow-system. Tokens: ink #0D1015, surface #151922, mint #5EEAD4 (workouts), indigo #8EA2FF (shifts), sand #F0C987 (rest). Light: paper #F6F4EF, teal #0F766E, indigo #4054D6, brown #8A5A00.
+- Dark (default) and light themes, plus follow-system. Dark tokens: black #050505, grey card #1A1A1A, raised #2A2A2A, line #333333, white #FFFFFF (primary buttons, selected states), shift #D4D4D4, muted #B3B3B3, warning #FF6B5A. Light: paper #F2F2F2, card #FFFFFF, raised #E6E6E6, black #0A0A0A, muted #5A5A5A, warning #B42318. Meaning never relies on colour alone (shape, label and icon always).
 - Space Grotesk for headings and numbers, Inter for text, tabular figures on timers.
 - Shape before colour: shift = striped bar, workout = solid dot, recovery = hollow ring (dashed on day view). Works for colour-blind users and in sunlight.
 - 44 px minimum touch targets; text contrast 4.5:1 or better (a measured 2.4:1 issue on the calendar shift block was fixed).
@@ -24,6 +24,6 @@ Mockups: the "Fitness Calender - design direction" canvas (7 boards: direction, 
 - Motion: 150-250 ms ease-out, respects Reduce Motion.
 
 ## Open questions for the owner
-- Accent colour: mint is proposed; alternatives are warm amber or soft violet.
+- Colour: owner chose black and grey with white actions on 23 Dec (replaced the earlier mint and the black/orange draft).
 - Dark as default, or follow the system?
 - Tab bar contents: Today, Calendar, Train, Progress, You (proposed).
