@@ -46,3 +46,9 @@ None identified yet; no security audit has been performed.
 - Independent pen-test agent report: fixed date-edge throws (imports limited to 1900-2200), blank/invisible text, error message flooding, shifts-per-day cap, `shiftsInRange` capped at 25 years.
 - **Open (known):** exception lookup is O(jobs x exceptions) per day (1 s/year at the extreme 20k-exception limit); skipped local days (Pacific/Apia 2011-12-30) can duplicate an instant and are not flagged `dstAdjusted`. Fix before release.
 - Not run: mobile agent tools, E2E, device tests (no device here). See docs/MOBILE_AGENT_TESTING.md.
+
+## Injury-aware training (branch security-and-mobile-testing)
+- `src/training/` engine: red-flag screening, per-region allowed load, exercise verdicts (ok/modify/avoid/medical first), cautious dose, pain check. 305 tests passing.
+- Sources and design assumptions: `docs/INJURY_GUIDANCE.md`. **Clinician review required before release.**
+- CI: `persist-credentials: false` added to checkout (CLAUDE.md rule 3).
+- Decisions from owner (23 Dec 2026): React Native + Expo; black and orange theme with dark and light modes; injuries entered at start-up and editable later.
